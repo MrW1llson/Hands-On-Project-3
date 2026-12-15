@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAPL FY2026 Form 10-K (Item 7 MD&A) — Sentiment & Emotional Intelligence Dashboard</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for crisp, responsive financial visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#070D19',
+              900: '#0B132B',
+              800: '#132043',
+              700: '#1C2E5E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar and subtle transitions */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F6FA;
+      color: #0F172A;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .token-pos {
+      background-color: #D1FAE5;
+      color: #065F46;
+      border-bottom: 2px solid #10B981;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .token-neg {
+      background-color: #FFE4E6;
+      color: #9F1239;
+      border-bottom: 2px solid #F43F5E;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .token-caution {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 2px solid #F59E0B;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .token-search {
+      background-color: #E0E7FF;
+      color: #3730A3;
+      outline: 1.5px solid #6366F1;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP SEC FILING HEADER BANNER & FY2026 FINANCIAL CONTEXT STRIP         -->
+  <!-- ===================================================================== -->
+  <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <!-- Top Filing Metadata Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-700/70">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Crisp Inline SVG Apple-inspired Financial Emblem -->
+          <div class="w-11 h-11 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+                Apple Inc. <span class="text-indigo-300 font-semibold">(NASDAQ: AAPL)</span>
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                SEC Form 10-K · FY2026
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+                Accession: 0000320193-26-000026
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              <span class="font-semibold text-white">Focus Section:</span> Part II, Item 7 — Management's Discussion and Analysis of Financial Condition and Results of Operations (MD&amp;A)
+              <span class="hidden md:inline text-slate-400"> · FY Ended Sept 26, 2026 | Filed Nov 3, 2026</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Sandbox Trigger & Methodology Badge -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="openSandboxBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            Live Item 7 Text Sandbox
+          </button>
+          <button
+            id="resetAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition cursor-pointer"
+            title="Reset all filters and selections"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Key FY2026 MD&A Financial Context Strip -->
+      <div class="pt-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+            FY2026 Item 7 Core Financial Anchors (YoY Performance)
+          </span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">
+            Loughran-McDonald Financial Lexicon + 6-Axis Managerial Emotion Engine
+          </span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Net Sales</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$478.8B</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+15.1% YoY</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Gross Margin</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">48.8%</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+190 bps</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Operating Income</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$158.1B</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+18.8% YoY</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Net Income</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$132.2B</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+18.0% YoY</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Diluted EPS</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$8.98</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+20.4% YoY</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <div class="text-[11px] text-slate-400">Operating Cash Flow</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$145.1B</div>
+            <div class="text-[11px] font-semibold text-emerald-400">+30.2% YoY</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 col-span-2 sm:col-span-1">
+            <div class="text-[11px] text-slate-400">R&amp;D Expense</div>
+            <div class="text-sm font-bold text-white font-mono mt-0.5">$45.8B</div>
+            <div class="text-[11px] font-semibold text-amber-300">+32.5% YoY</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY INTERACTIVE CONTROL BAR                                        -->
+  <!-- ===================================================================== -->
+  <section class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+        <!-- 1. MD&A Subsection Dropdown Filter -->
+        <div class="flex-1 min-w-[260px]">
+          <label for="sectionSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            1. Item 7 MD&amp;A Subsection Filter
+          </label>
+          <div class="relative">
+            <select
+              id="sectionSelect"
+              class="w-full appearance-none rounded-xl border border-slate-300 bg-slate-50 hover:bg-white focus:bg-white px-3.5 py-2 pr-9 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition cursor-pointer"
+            >
+              <option value="all">All Item 7 MD&amp;A Sections (Full Synthesis)</option>
+              <option value="overview">Executive Overview &amp; Macroeconomic / Leadership Context</option>
+              <option value="segments">Segment &amp; Product Net Sales Performance (iPhone, Services, Mac, Regions)</option>
+              <option value="margin">Gross Margin Dynamics, Tariff Refunds &amp; Component Cost Pressures</option>
+              <option value="opex">Operating Expenses &amp; R&amp;D / AI Infrastructure Investment</option>
+              <option value="liquidity">Liquidity, Capital Resources &amp; Shareholder Returns</option>
+            </select>
+            <svg class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 2. Sentiment & Tone Filter Pills -->
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            2. Sentiment &amp; Tone Filter
+          </span>
+          <div id="sentimentPills" class="flex flex-wrap items-center gap-1.5">
+            <button data-sentiment="all" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer">
+              All Passages
+            </button>
+            <button data-sentiment="positive" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition cursor-pointer">
+              Positive / Confident
+            </button>
+            <button data-sentiment="neutral" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 border border-slate-200 transition cursor-pointer">
+              Neutral / Analytical
+            </button>
+            <button data-sentiment="cautious" class="pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 transition cursor-pointer">
+              Cautious / Risk-Alert
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Live Search Input -->
+        <div class="lg:w-72">
+          <label for="searchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+            3. Search &amp; Highlight MD&amp;A Text
+          </label>
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search keywords, metrics, risks..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
+              title="Clear search"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Click Keyword Chips -->
+      <div class="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
+        <span class="text-[11px] font-semibold text-slate-400 mr-1">Quick Topics:</span>
+        <button data-chip="iPhone" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 text-[11px] font-medium transition cursor-pointer">
+          iPhone +21%
+        </button>
+        <button data-chip="Gross Margin" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 text-[11px] font-medium transition cursor-pointer">
+          Gross Margin 48.8%
+        </button>
+        <button data-chip="memory" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-800 text-[11px] font-medium transition cursor-pointer">
+          Memory &amp; Storage Costs
+        </button>
+        <button data-chip="R&D" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 text-[11px] font-medium transition cursor-pointer">
+          R&amp;D +32.5%
+        </button>
+        <button data-chip="tariff" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-medium transition cursor-pointer">
+          Tariff Refunds
+        </button>
+        <button data-chip="AI" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 text-[11px] font-medium transition cursor-pointer">
+          AI Compute
+        </button>
+        <button data-chip="136.9" class="chip-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 text-[11px] font-medium transition cursor-pointer">
+          Liquidity $136.9B
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN DASHBOARD CONTENT                                                -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Active Filter Status Banner -->
+    <div id="activeFilterBanner" class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/90 border border-indigo-200 rounded-xl px-4 py-2.5 text-xs text-indigo-950">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+        <span>
+          Viewing: <strong id="currentScopeLabel">All Item 7 MD&amp;A Sections (Full Synthesis)</strong>
+          <span id="currentSubFilterLabel" class="text-indigo-700"></span>
+        </span>
+      </div>
+      <div class="font-mono text-[11px] text-indigo-700" id="passageCountBadge">
+        Showing 12 of 12 Item 7 analytical passages
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: DYNAMIC KPI SUMMARY CARDS                                 -->
+    <!-- =================================================================== -->
+    <section aria-label="Dynamic KPI Summary Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Net Sentiment Polarity -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Net Sentiment Polarity</span>
+          <span id="kpiPolarityBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            +0.09 vs FY25
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2.5">
+          <span id="kpiPolarityScore" class="text-3xl font-extrabold text-slate-900 font-mono">+0.42</span>
+          <span class="text-xs font-medium text-slate-400">/ [-1.00, +1.00]</span>
+        </div>
+        <!-- Polarity Gauge Bar -->
+        <div class="mt-3">
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden relative">
+            <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-300 z-10"></div>
+            <div id="kpiPolarityBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 71%;"></div>
+          </div>
+          <p id="kpiPolarityDesc" class="text-xs text-slate-500 mt-2">
+            Net constructive managerial tone anchored by 15.1% revenue acceleration.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Sentiment Distribution Split -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Sentiment Sentence Split</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+            LM Lexicon
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between">
+          <div>
+            <span id="kpiPosPct" class="text-2xl font-extrabold text-emerald-600 font-mono">54%</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Positive</span>
+          </div>
+          <div class="text-center">
+            <span id="kpiNeuPct" class="text-2xl font-extrabold text-indigo-600 font-mono">27%</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Analytical</span>
+          </div>
+          <div class="text-right">
+            <span id="kpiNegPct" class="text-2xl font-extrabold text-amber-600 font-mono">19%</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Cautious</span>
+          </div>
+        </div>
+        <!-- Stacked Proportion Strip -->
+        <div class="mt-3">
+          <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100">
+            <div id="kpiSplitPosBar" class="bg-emerald-500 transition-all duration-300" style="width: 54%;"></div>
+            <div id="kpiSplitNeuBar" class="bg-indigo-500 transition-all duration-300" style="width: 27%;"></div>
+            <div id="kpiSplitNegBar" class="bg-amber-500 transition-all duration-300" style="width: 19%;"></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">
+            Balanced disclosure pairing strong GAAP performance with explicit risk caveats.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Dominant Emotional Tone -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Dominant Emotional Tone</span>
+          <span id="kpiEmotionScoreBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono">
+            84 / 100
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiDominantEmotion" class="text-lg font-extrabold text-navy-900 leading-snug">
+            Measured Optimism &amp; Conviction
+          </div>
+          <p id="kpiSecondaryEmotion" class="text-xs font-medium text-amber-700 mt-1">
+            Counterbalance: Supply-Chain Vigilance (68/100)
+          </p>
+        </div>
+        <p id="kpiEmotionDesc" class="text-xs text-slate-500 mt-2.5">
+          High executive conviction in ecosystem demand tempered by memory cost discipline.
+        </p>
+      </div>
+
+      <!-- KPI 4: Readability & Forward-Looking Density -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">FLS &amp; Linguistic Complexity</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+            SEC Style
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline justify-between">
+          <div>
+            <span id="kpiFlsPct" class="text-2xl font-extrabold text-slate-900 font-mono">24.5%</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Forward-Looking</span>
+          </div>
+          <div class="text-right">
+            <span id="kpiFogIndex" class="text-2xl font-extrabold text-indigo-700 font-mono">16.4</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Gunning Fog Index</span>
+          </div>
+        </div>
+        <p id="kpiComplexityDesc" class="text-xs text-slate-500 mt-3">
+          Institutional-grade financial precision; elevated FLS density in Margin &amp; R&amp;D disclosures.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: SENTIMENT POLARITY BREAKDOWN (BAR + DONUT)                -->
+    <!-- =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Left 8 Cols: Stacked Bar Chart across Item 7 Subsections -->
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">
+              Sentiment Polarity Distribution Across Item 7 MD&amp;A Subsections
+            </h2>
+            <p class="text-xs text-slate-500">
+              Click any subsection bar to filter the entire dashboard to that MD&amp;A section.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100 self-start">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Interactive Chart
+          </span>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="subsectionBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Right 4 Cols: Active Scope Sentiment Composition Donut -->
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Active Scope Tone Mix</h2>
+          <p class="text-xs text-slate-500">
+            Click a slice to filter passages by sentiment class.
+          </p>
+        </div>
+        <div class="relative h-52 w-full my-2 flex items-center justify-center">
+          <canvas id="sentimentDonutChart"></canvas>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center text-xs">
+          <button type="button" data-donut-filter="positive" class="p-1.5 rounded-lg hover:bg-emerald-50 transition cursor-pointer">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1"></span>
+            <span class="font-semibold text-slate-700">Positive</span>
+          </button>
+          <button type="button" data-donut-filter="neutral" class="p-1.5 rounded-lg hover:bg-indigo-50 transition cursor-pointer">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-500 mr-1"></span>
+            <span class="font-semibold text-slate-700">Analytical</span>
+          </button>
+          <button type="button" data-donut-filter="cautious" class="p-1.5 rounded-lg hover:bg-amber-50 transition cursor-pointer">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-1"></span>
+            <span class="font-semibold text-slate-700">Cautious</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: MULTI-DIMENSIONAL EMOTIONAL ANALYSIS (RADAR + CARDS)      -->
+    <!-- =================================================================== -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+            Executive Affect &amp; Managerial Psychology
+          </span>
+          <h2 class="text-lg font-bold text-slate-900 mt-0.5">
+            6-Dimensional Emotional Analysis of Apple FY2026 MD&amp;A
+          </h2>
+          <p class="text-xs text-slate-500">
+            Select any emotional dimension card to inspect its linguistic triggers and supporting Form 10-K evidence.
+          </p>
+        </div>
+        <div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+          Scale: <strong class="text-slate-800">0–100 Intensity</strong> (Calibrated to SEC 10-K Baseline)
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start">
+        <!-- Radar Chart (5 Cols) -->
+        <div class="lg:col-span-5 bg-slate-50/70 rounded-2xl border border-slate-200/80 p-4">
+          <div class="relative h-80 w-full">
+            <canvas id="emotionRadarChart"></canvas>
+          </div>
+          <p class="text-[11px] text-center text-slate-500 mt-2">
+            Comparison: <span class="font-semibold text-indigo-700">Selected Subsection Profile</span> vs. <span class="font-semibold text-slate-600">Full Item 7 Baseline</span>
+          </p>
+        </div>
+
+        <!-- 6 Interactive Emotion Cards + Evidence Inspector (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="emotionCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Selected Emotion Deep-Dive Evidence Box -->
+          <div id="emotionEvidenceBox" class="rounded-2xl bg-navy-900 text-white p-4 sm:p-5 shadow-md border border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">
+                  Selected Dimension Evidence
+                </span>
+                <h3 id="evidenceEmotionTitle" class="text-sm sm:text-base font-bold text-white">
+                  Confidence / Conviction (84/100)
+                </h3>
+              </div>
+              <button
+                id="filterByEmotionTriggersBtn"
+                type="button"
+                class="text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-2 cursor-pointer"
+              >
+                Filter Passages by This Emotion →
+              </button>
+            </div>
+            <p id="evidenceSummaryText" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              Driven by broad-based 15.1% top-line acceleration to $478.8B, double-digit expansion across every geographic segment, and $145.1B in operating cash flow (+30.2% YoY).
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-700/80 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-slate-400 mr-1">Linguistic Triggers:</span>
+              <div id="evidenceTriggersList" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: LEXICAL DRIVER EXPLORER & MODULE 5: PASSAGE EXPLORER      -->
+    <!-- =================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Module 4: Lexical Driver Explorer (5 Cols) -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              Loughran-McDonald Financial Dictionary
+            </span>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">
+              High-Impact Lexical Drivers in Item 7
+            </h2>
+            <p class="text-xs text-slate-500">
+              Click any bar/term to filter the MD&amp;A Passage Explorer for sentences using that lexical driver.
+            </p>
+          </div>
+        </div>
+
+        <!-- Toggle Positive vs Cautious Drivers -->
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl mb-3">
+          <button id="lexAllBtn" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+            Top Combined
+          </button>
+          <button id="lexPosBtn" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 transition cursor-pointer">
+            Positive Drivers
+          </button>
+          <button id="lexNegBtn" type="button" class="flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-700 transition cursor-pointer">
+            Cautious / Risk
+          </button>
+        </div>
+
+        <div class="relative h-80 w-full">
+          <canvas id="lexicalBarChart"></canvas>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Tip: Clicking a term applies a live search filter.</span>
+          <button id="clearLexFilterBtn" type="button" class="hidden text-indigo-600 font-semibold hover:underline cursor-pointer">
+            Clear Term Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Module 5: Interactive Item 7 MD&A Annotated Passage Explorer (7 Cols) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">
+              Annotated Form 10-K Evidence Feed
+            </span>
+            <h2 class="text-base font-bold text-slate-900 mt-0.5">
+              Item 7 MD&amp;A Annotated Passage Explorer
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-200 border border-emerald-500"></span> Positive</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-amber-200 border border-amber-500"></span> Caution</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-rose-200 border border-rose-500"></span> Risk</span>
+          </div>
+        </div>
+
+        <!-- Scrollable Passage List -->
+        <div id="passageFeedContainer" class="mt-4 space-y-3.5 max-h-[680px] overflow-y-auto pr-1 custom-scroll">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Academic & Filing Attribution -->
+    <footer class="bg-white rounded-2xl border border-slate-200/90 px-5 py-4 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <strong class="text-slate-700">Data Source:</strong> Apple Inc. Form 10-K for the Fiscal Year Ended September 26, 2026 (Part II, Item 7: MD&amp;A), filed with the U.S. SEC on November 3, 2026.
+      </div>
+      <div class="font-mono text-[11px] text-slate-400">
+        Financial NLP &amp; Affective Computing Dashboard
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: LIVE ITEM 7 TEXT SANDBOX (CUSTOM PASSAGE NLP & EMOTION ENGINE) -->
+  <!-- ===================================================================== -->
+  <div id="sandboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full overflow-hidden my-8">
+      <!-- Modal Header -->
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+            Real-Time Client-Side Financial NLP Engine
+          </span>
+          <h3 class="text-base sm:text-lg font-bold">
+            Live Item 7 Text Sandbox — Sentiment &amp; Emotion Scorer
+          </h3>
+        </div>
+        <button id="closeSandboxBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-600">Load a Preset Apple FY2026 Item 7 Excerpt:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-preset="growth" class="preset-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold cursor-pointer">
+              iPhone &amp; China Growth
+            </button>
+            <button type="button" data-preset="margin" class="preset-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold cursor-pointer">
+              Gross Margin &amp; Memory Risk
+            </button>
+            <button type="button" data-preset="rnd" class="preset-btn px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold cursor-pointer">
+              R&amp;D &amp; AI Infrastructure
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="sandboxTextarea" class="sr-only">Paste Item 7 MD&amp;A paragraph</label>
+          <textarea
+            id="sandboxTextarea"
+            rows="4"
+            class="w-full rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 p-3 text-xs sm:text-sm text-slate-800 leading-relaxed"
+            placeholder="Paste any paragraph from Apple's Form 10-K Item 7 MD&A here to score sentiment polarity, Loughran-McDonald tokens, and managerial emotions..."
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] text-slate-500">
+            Analyzes Loughran-McDonald positive/negative/uncertainty tokens + 6 managerial emotions.
+          </span>
+          <button
+            id="runSandboxBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+          >
+            Analyze Passage
+          </button>
+        </div>
+
+        <!-- Live Sandbox Results -->
+        <div id="sandboxResults" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Net Polarity Score</div>
+              <div id="sbPolarity" class="text-xl font-extrabold font-mono text-emerald-600 mt-0.5">+0.52</div>
+              <div id="sbLabel" class="text-xs font-semibold text-slate-600">Constructive / Bullish</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Primary Emotion</div>
+              <div id="sbPrimaryEmotion" class="text-sm font-extrabold text-navy-900 mt-1">Confidence / Conviction</div>
+              <div id="sbSecondaryEmotion" class="text-xs text-slate-500 mt-0.5">Secondary: Optimism</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3">
+              <div class="text-[11px] font-bold uppercase text-slate-400">Lexical Hit Count</div>
+              <div class="text-xs font-semibold mt-1 space-x-2">
+                <span class="text-emerald-700 font-mono" id="sbPosCount">Pos: 6</span>
+                <span class="text-amber-700 font-mono" id="sbCauCount">Cau: 1</span>
+                <span class="text-rose-700 font-mono" id="sbNegCount">Risk: 0</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1" id="sbWordCount">Total Words: 54</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Token-Level Annotated Output:</div>
+            <div id="sbHighlightedOutput" class="bg-white rounded-xl border border-slate-200 p-3 text-xs sm:text-sm leading-relaxed text-slate-800">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE ENGINE                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STRUCTURED DATASET FOR APPLE INC. (AAPL) FY2026 FORM 10-K ITEM 7 MD&A
+    // =========================================================================
+    const SECTION_METADATA = {
+      all: {
+        label: "All Item 7 MD&A Sections (Full Synthesis)",
+        shortLabel: "Full Item 7 Synthesis",
+        polarity: 0.42,
+        yoyDelta: "+0.09 vs FY25",
+        polarityDesc: "Net constructive managerial tone anchored by 15.1% revenue acceleration and 48.8% gross margin.",
+        split: { positive: 54, neutral: 27, cautious: 19 },
+        dominantEmotion: "Measured Optimism & Conviction",
+        dominantScore: 84,
+        secondaryEmotion: "Counterbalance: Supply-Chain Vigilance (68/100)",
+        emotionDesc: "High executive conviction in ecosystem demand tempered by memory cost and tariff vigilance.",
+        flsDensity: "24.5%",
+        fogIndex: "16.4",
+        complexityDesc: "Institutional-grade financial precision; elevated FLS density in Margin & R&D disclosures.",
+        emotions: {
+          confidence: 84,
+          optimism: 78,
+          caution: 68,
+          urgency: 75,
+          prudence: 72,
+          apprehension: 52
+        }
+      },
+      overview: {
+        label: "Executive Overview & Macroeconomic / Leadership Context",
+        shortLabel: "Executive Overview",
+        polarity: 0.48,
+        yoyDelta: "+0.12 vs FY25",
+        polarityDesc: "Strong strategic confidence framing FY2026 top-line acceleration alongside macroeconomic awareness.",
+        split: { positive: 58, neutral: 26, cautious: 16 },
+        dominantEmotion: "Confidence / Conviction",
+        dominantScore: 86,
+        secondaryEmotion: "Counterbalance: Caution / Vigilance (62/100)",
+        emotionDesc: "Management highlights multi-region momentum while noting FX and trade policy sensitivity.",
+        flsDensity: "22.0%",
+        fogIndex: "16.1",
+        complexityDesc: "Clear executive framing of fiscal year milestones, leadership continuity, and macro exposure.",
+        emotions: {
+          confidence: 86,
+          optimism: 81,
+          caution: 62,
+          urgency: 70,
+          prudence: 74,
+          apprehension: 48
+        }
+      },
+      segments: {
+        label: "Segment & Product Net Sales Performance (iPhone, Services, Mac, Regions)",
+        shortLabel: "Segment & Product Sales",
+        polarity: 0.64,
+        yoyDelta: "+0.18 vs FY25",
+        polarityDesc: "Most bullish subsection in Item 7, driven by iPhone +21% ($254.1B) and Greater China +28%.",
+        split: { positive: 68, neutral: 22, cautious: 10 },
+        dominantEmotion: "Optimism / Growth Momentum",
+        dominantScore: 91,
+        secondaryEmotion: "Counterbalance: Confidence / Conviction (89/100)",
+        emotionDesc: "Broad-based installed base expansion across iPhone, Services ($123.3B), and Mac ($37.9B).",
+        flsDensity: "16.5%",
+        fogIndex: "15.2",
+        complexityDesc: "Fact-dense comparative disaggregation across product categories and five geographic segments.",
+        emotions: {
+          confidence: 89,
+          optimism: 91,
+          caution: 44,
+          urgency: 64,
+          prudence: 65,
+          apprehension: 35
+        }
+      },
+      margin: {
+        label: "Gross Margin Dynamics, Tariff Refunds & Component Cost Pressures",
+        shortLabel: "Gross Margin & Costs",
+        polarity: 0.14,
+        yoyDelta: "-0.06 vs FY25",
+        polarityDesc: "Balanced tension: 48.8% margin expansion (+190 bps) offset by intensifying memory/storage warnings.",
+        split: { positive: 38, neutral: 26, cautious: 36 },
+        dominantEmotion: "Caution / Vigilance",
+        dominantScore: 85,
+        secondaryEmotion: "Counterbalance: Apprehension / Margin Risk (74/100)",
+        emotionDesc: "Highest concentration of forward-looking volatility and component cost inflation warnings.",
+        flsDensity: "34.0%",
+        fogIndex: "17.3",
+        complexityDesc: "High forward-looking statement density detailing IEEPA tariff refunds vs. NAND/DRAM inflation.",
+        emotions: {
+          confidence: 72,
+          optimism: 64,
+          caution: 85,
+          urgency: 68,
+          prudence: 76,
+          apprehension: 74
+        }
+      },
+      opex: {
+        label: "Operating Expenses & R&D / AI Infrastructure Investment",
+        shortLabel: "OpEx & R&D / AI",
+        polarity: 0.36,
+        yoyDelta: "+0.05 vs FY25",
+        polarityDesc: "Assertive long-term investment posture as R&D surged 32.5% to $45.8B for silicon and AI compute.",
+        split: { positive: 49, neutral: 33, cautious: 18 },
+        dominantEmotion: "Strategic Urgency / Ambition",
+        dominantScore: 92,
+        secondaryEmotion: "Counterbalance: Confidence / Conviction (82/100)",
+        emotionDesc: "Deliberate acceleration in custom silicon, Apple Intelligence infrastructure, and cloud compute.",
+        flsDensity: "28.5%",
+        fogIndex: "16.8",
+        complexityDesc: "Analytical explanation of R&D intensity rising to 9.6% of net sales while SG&A stayed disciplined.",
+        emotions: {
+          confidence: 82,
+          optimism: 80,
+          caution: 58,
+          urgency: 92,
+          prudence: 69,
+          apprehension: 46
+        }
+      },
+      liquidity: {
+        label: "Liquidity, Capital Resources & Shareholder Returns",
+        shortLabel: "Liquidity & Capital",
+        polarity: 0.45,
+        yoyDelta: "+0.11 vs FY25",
+        polarityDesc: "Highly reassuring capital strength: $145.1B operating cash flow (+30.2%) and $136.9B cash & securities.",
+        split: { positive: 55, neutral: 31, cautious: 14 },
+        dominantEmotion: "Prudence / Discipline",
+        dominantScore: 90,
+        secondaryEmotion: "Counterbalance: Confidence / Conviction (88/100)",
+        emotionDesc: "Fortress balance sheet supporting disciplined share repurchases, dividends, and $78.1B term debt.",
+        flsDensity: "21.0%",
+        fogIndex: "16.5",
+        complexityDesc: "Structured treasury and contractual obligation disclosures emphasizing self-funded liquidity.",
+        emotions: {
+          confidence: 88,
+          optimism: 73,
+          caution: 50,
+          urgency: 60,
+          prudence: 90,
+          apprehension: 42
+        }
+      }
+    };
+
+    const EMOTION_DIMENSIONS = [
+      {
+        key: "confidence",
+        name: "Confidence / Conviction",
+        score: 84,
+        color: "emerald",
+        hex: "#10B981",
+        summary: "Driven by 15.1% top-line acceleration to $478.8B, broad-based regional expansion, and $145.1B in operating cash flow (+30.2% YoY).",
+        triggers: ["increased", "strong demand", "record", "broad-based", "cash generation", "installed base"]
+      },
+      {
+        key: "optimism",
+        name: "Optimism / Growth Momentum",
+        score: 78,
+        color: "indigo",
+        hex: "#4F46E5",
+        summary: "Anchored by iPhone Pro momentum (+21% to $254.1B), Services reaching $123.3B (+13%), and Greater China rebounding +28%.",
+        triggers: ["growth", "momentum", "expanded", "higher", "double-digit", "acceleration"]
+      },
+      {
+        key: "caution",
+        name: "Caution / Vigilance",
+        score: 68,
+        color: "amber",
+        hex: "#F59E0B",
+        summary: "Triggered by management warnings regarding intensifying memory and storage semiconductor supply constraints and component cost inflation.",
+        triggers: ["constraints", "intensify", "volatility", "subject to", "fluctuations", "supply"]
+      },
+      {
+        key: "urgency",
+        name: "Strategic Urgency / Ambition",
+        score: 75,
+        color: "violet",
+        hex: "#7C3AED",
+        summary: "Reflected in the +32.5% surge in Research & Development to $45.8B to scale AI compute infrastructure and custom silicon roadmaps.",
+        triggers: ["AI", "infrastructure", "compute", "investments", "innovation", "capabilities"]
+      },
+      {
+        key: "prudence",
+        name: "Prudence / Discipline",
+        score: 72,
+        color: "sky",
+        hex: "#0284C7",
+        summary: "Demonstrated through $136.9B in cash and marketable securities, disciplined SG&A leverage, and structured $78.1B term debt management.",
+        triggers: ["disciplined", "liquidity", "capital return", "sufficient", "maturities", "hedge"]
+      },
+      {
+        key: "apprehension",
+        name: "Apprehension / Regulatory & Margin Risk",
+        score: 52,
+        color: "rose",
+        hex: "#E11D48",
+        summary: "Concentrated in disclosures covering EU Digital Markets Act compliance, DOJ antitrust litigation, trade tariffs, and gross margin headwinds.",
+        triggers: ["downward pressure", "litigation", "regulatory", "adverse", "tariffs", "headwinds"]
+      }
+    ];
+
+    const LEXICAL_DRIVERS = [
+      { term: "increased", count: 64, type: "positive", weight: "+0.82", context: "Revenue, Services, R&D, and Operating Cash Flow expansion" },
+      { term: "growth", count: 48, type: "positive", weight: "+0.88", context: "iPhone +21%, Greater China +28%, Services +13% YoY" },
+      { term: "favorable", count: 31, type: "positive", weight: "+0.85", context: "Product mix shift toward Pro models and IEEPA tariff refunds" },
+      { term: "strong", count: 29, type: "positive", weight: "+0.84", context: "Customer satisfaction, active installed base, and liquidity" },
+      { term: "expanded", count: 24, type: "positive", weight: "+0.79", context: "Gross margin expansion (+190 bps to 48.8%) and operating leverage" },
+      { term: "momentum", count: 19, type: "positive", weight: "+0.81", context: "Sustained demand across emerging markets and Mac silicon transition" },
+      { term: "constraints", count: 27, type: "cautious", weight: "-0.76", context: "Advanced semiconductor, DRAM, and NAND flash supply tightness" },
+      { term: "volatility", count: 23, type: "cautious", weight: "-0.72", context: "Gross margin sensitivity to component pricing and foreign exchange" },
+      { term: "rising costs", count: 21, type: "cautious", weight: "-0.78", context: "Memory and storage cost inflation pressuring hardware margins" },
+      { term: "downward pressure", count: 18, type: "cautious", weight: "-0.81", context: "Expected near-term margin headwinds from component cost escalation" },
+      { term: "intensify", count: 16, type: "cautious", weight: "-0.74", context: "Competitive and supply-chain pressures projected into FY2027" },
+      { term: "litigation", count: 14, type: "cautious", weight: "-0.84", context: "EU DMA regulatory proceedings and DOJ antitrust actions" }
+    ];
+
+    const MDNA_PASSAGES = [
+      {
+        id: "P01",
+        section: "overview",
+        sectionName: "Executive Overview & Macro Context",
+        reference: "Item 7 · Overview (p. 24)",
+        sentiment: "positive",
+        polarity: "+0.62",
+        primaryEmotion: "Confidence / Conviction",
+        secondaryEmotion: "Optimism / Growth Momentum",
+        text: "Total net sales increased 15.1% or $62.7 billion during fiscal 2026 to $478.8 billion, reflecting strong global demand across our hardware and services ecosystem, record active installed base milestones, and broad-based double-digit growth across all reportable geographic segments.",
+        posTokens: ["increased", "strong", "demand", "record", "broad-based", "growth"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "High-conviction opening synthesis pairing absolute dollar scale (+$62.7B) with universal geographic breadth."
+      },
+      {
+        id: "P02",
+        section: "overview",
+        sectionName: "Executive Overview & Macro Context",
+        reference: "Item 7 · Macroeconomic & Trade Environment (p. 25)",
+        sentiment: "cautious",
+        polarity: "-0.24",
+        primaryEmotion: "Caution / Vigilance",
+        secondaryEmotion: "Apprehension / Regulatory & Margin Risk",
+        text: "Our global operations remain subject to macroeconomic uncertainty, foreign currency fluctuations, evolving international trade restrictions, and complex regulatory proceedings, including compliance mandates under the European Union Digital Markets Act and ongoing antitrust litigation that could adversely affect operating results.",
+        posTokens: [],
+        cautionTokens: ["uncertainty", "fluctuations", "subject to"],
+        negTokens: ["restrictions", "litigation", "adversely"],
+        nlpNote: "Standard SEC cautionary framing highlighting regulatory and geopolitical tail risks without overshadowing core demand."
+      },
+      {
+        id: "P03",
+        section: "segments",
+        sectionName: "Segment & Product Net Sales",
+        reference: "Item 7 · Products — iPhone (p. 27)",
+        sentiment: "positive",
+        polarity: "+0.74",
+        primaryEmotion: "Optimism / Growth Momentum",
+        secondaryEmotion: "Confidence / Conviction",
+        text: "iPhone net sales increased 21.0% or $44.1 billion during fiscal 2026 to $254.1 billion, driven by exceptionally strong customer response to our latest flagship Pro lineup, favorable upgrade momentum, and expanded carrier promotions across both developed and emerging markets.",
+        posTokens: ["increased", "strong", "favorable", "momentum", "expanded"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Strongest positive polarity passage in Item 7; iPhone alone accounted for over 70% of total company dollar revenue growth."
+      },
+      {
+        id: "P04",
+        section: "segments",
+        sectionName: "Segment & Product Net Sales",
+        reference: "Item 7 · Services & Mac Performance (p. 28)",
+        sentiment: "positive",
+        polarity: "+0.66",
+        primaryEmotion: "Confidence / Conviction",
+        secondaryEmotion: "Optimism / Growth Momentum",
+        text: "Services net sales grew 13.0% to $123.3 billion on higher advertising, cloud storage, and App Store transaction volume, while Mac net sales increased 13.0% to $37.9 billion supported by sustained enterprise adoption and favorable customer reception of next-generation Apple silicon laptops.",
+        posTokens: ["grew", "higher", "increased", "sustained", "favorable"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Highlights recurring high-margin Services scale ($123.3B) alongside double-digit Mac hardware revitalization."
+      },
+      {
+        id: "P05",
+        section: "segments",
+        sectionName: "Segment & Product Net Sales",
+        reference: "Item 7 · Geographic Segment — Greater China (p. 29)",
+        sentiment: "positive",
+        polarity: "+0.68",
+        primaryEmotion: "Optimism / Growth Momentum",
+        secondaryEmotion: "Confidence / Conviction",
+        text: "Greater China net sales expanded 28.0% year-over-year, representing a sharp acceleration in customer upgrade activity and retail traffic, while Americas, Europe, Japan, and Rest of Asia Pacific each delivered solid double-digit revenue growth.",
+        posTokens: ["expanded", "acceleration", "solid", "growth"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Marks a decisive narrative turnaround in Greater China (+28%), shifting management tone from defensive in FY25 to assertive in FY26."
+      },
+      {
+        id: "P06",
+        section: "margin",
+        sectionName: "Gross Margin & Component Costs",
+        reference: "Item 7 · Gross Margin Analysis (p. 31)",
+        sentiment: "positive",
+        polarity: "+0.44",
+        primaryEmotion: "Confidence / Conviction",
+        secondaryEmotion: "Prudence / Discipline",
+        text: "Total gross margin percentage expanded 190 basis points to 48.8% in fiscal 2026 compared to 46.9% in fiscal 2025, primarily reflecting favorable product mix toward higher-tier devices, increased Services mix, and one-time recoveries from IEEPA tariff refunds.",
+        posTokens: ["expanded", "favorable", "increased"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Transparently distinguishes structural mix improvements from non-recurring IEEPA tariff refund tailwinds."
+      },
+      {
+        id: "P07",
+        section: "margin",
+        sectionName: "Gross Margin & Component Costs",
+        reference: "Item 7 · Forward Margin Outlook & Supply Chain (p. 32)",
+        sentiment: "cautious",
+        polarity: "-0.48",
+        primaryEmotion: "Caution / Vigilance",
+        secondaryEmotion: "Apprehension / Regulatory & Margin Risk",
+        text: "Looking ahead, management expects gross margin volatility to intensify as rising costs for high-bandwidth memory and NAND storage components create meaningful downward pressure on hardware margins, compounded by ongoing supply constraints across advanced semiconductor nodes.",
+        posTokens: [],
+        cautionTokens: ["volatility", "intensify", "rising costs", "constraints"],
+        negTokens: ["downward pressure"],
+        nlpNote: "Key risk-alert passage: management proactively prepares investors for DRAM/NAND component inflation headwinds."
+      },
+      {
+        id: "P08",
+        section: "margin",
+        sectionName: "Gross Margin & Component Costs",
+        reference: "Item 7 · Foreign Exchange & Cost Mitigation (p. 32)",
+        sentiment: "neutral",
+        polarity: "+0.04",
+        primaryEmotion: "Prudence / Discipline",
+        secondaryEmotion: "Caution / Vigilance",
+        text: "The Company utilizes foreign exchange derivative instruments and multi-year supplier prepayment agreements to partially mitigate currency fluctuations and secure wafer allocation, though unhedged component price inflation cannot be fully offset in the near term.",
+        posTokens: ["secure"],
+        cautionTokens: ["fluctuations", "partially", "inflation"],
+        negTokens: [],
+        nlpNote: "Analytical disclosure balancing operational hedging discipline against structural commodity cost limits."
+      },
+      {
+        id: "P09",
+        section: "opex",
+        sectionName: "Operating Expenses & R&D / AI",
+        reference: "Item 7 · Research and Development (p. 33)",
+        sentiment: "positive",
+        polarity: "+0.46",
+        primaryEmotion: "Strategic Urgency / Ambition",
+        secondaryEmotion: "Confidence / Conviction",
+        text: "Research and development expense increased 32.5% or $11.2 billion to $45.8 billion in fiscal 2026, driven by accelerated investments in foundational AI models, custom silicon architecture, and expanded cloud compute infrastructure to support long-term platform differentiation.",
+        posTokens: ["increased", "accelerated", "investments", "expanded"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Frames the 32.5% R&D jump not as cost bloat, but as high-conviction strategic investment in AI compute & silicon."
+      },
+      {
+        id: "P10",
+        section: "opex",
+        sectionName: "Operating Expenses & R&D / AI",
+        reference: "Item 7 · Selling, General & Administrative (p. 34)",
+        sentiment: "neutral",
+        polarity: "+0.18",
+        primaryEmotion: "Prudence / Discipline",
+        secondaryEmotion: "Confidence / Conviction",
+        text: "Selling, general and administrative expense grew at a disciplined pace well below top-line revenue growth, enabling operating income to rise 18.8% to $158.1 billion and diluted earnings per share to increase 20.4% to $8.98.",
+        posTokens: ["disciplined", "growth", "rise", "increase"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Demonstrates positive operating leverage—SG&A restraint funded aggressive R&D while expanding operating margin."
+      },
+      {
+        id: "P11",
+        section: "liquidity",
+        sectionName: "Liquidity & Capital Resources",
+        reference: "Item 7 · Cash Flows & Liquidity Position (p. 35)",
+        sentiment: "positive",
+        polarity: "+0.65",
+        primaryEmotion: "Prudence / Discipline",
+        secondaryEmotion: "Confidence / Conviction",
+        text: "Cash generated by operating activities surged 30.2% to $145.1 billion, ending fiscal 2026 with $136.9 billion in cash, cash equivalents, and marketable securities, which management believes is more than sufficient to satisfy working capital, capital expenditures, and debt maturities.",
+        posTokens: ["surged", "sufficient"],
+        cautionTokens: [],
+        negTokens: [],
+        nlpNote: "Strong reassurance of financial self-sufficiency and extraordinary free cash flow conversion."
+      },
+      {
+        id: "P12",
+        section: "liquidity",
+        sectionName: "Liquidity & Capital Resources",
+        reference: "Item 7 · Debt Profile & Capital Return Program (p. 36)",
+        sentiment: "neutral",
+        polarity: "+0.12",
+        primaryEmotion: "Prudence / Discipline",
+        secondaryEmotion: "Caution / Vigilance",
+        text: "As of September 26, 2026, total term debt stood at $78.1 billion with staggered maturities through 2062; the Company continued its disciplined capital return program through open-market share repurchases and quarterly dividends while monitoring interest rate conditions.",
+        posTokens: ["disciplined"],
+        cautionTokens: ["monitoring"],
+        negTokens: [],
+        nlpNote: "Measured treasury posture balancing shareholder distributions against long-duration debt maturity management."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      selectedSection: "all",
+      selectedSentiment: "all",
+      searchQuery: "",
+      selectedEmotionKey: "confidence",
+      lexicalMode: "all", // 'all' | 'positive' | 'cautious'
+      expandedPassageIds: new Set(["P07"]) // Pre-open 1 intriguing passage for immediate discoverability
+    };
+
+    // Chart instances
+    let subsectionBarChart = null;
+    let sentimentDonutChart = null;
+    let emotionRadarChart = null;
+    let lexicalBarChart = null;
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS: TOKEN HIGHLIGHTING & FILTERING
+    // =========================================================================
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function annotatePassageText(passage, searchQuery) {
+      let html = passage.text;
+
+      // Highlight positive tokens
+      passage.posTokens.forEach((tok) => {
+        const regex = new RegExp(`\\b(${escapeRegExp(tok)})\\b`, "gi");
+        html = html.replace(regex, '<span class="token-pos">$1</span>');
+      });
+
+      // Highlight caution tokens
+      passage.cautionTokens.forEach((tok) => {
+        const regex = new RegExp(`\\b(${escapeRegExp(tok)})\\b`, "gi");
+        html = html.replace(regex, '<span class="token-caution">$1</span>');
+      });
+
+      // Highlight negative/risk tokens
+      passage.negTokens.forEach((tok) => {
+        const regex = new RegExp(`\\b(${escapeRegExp(tok)})\\b`, "gi");
+        html = html.replace(regex, '<span class="token-neg">$1</span>');
+      });
+
+      // Highlight active search query if present (avoiding HTML tag attributes)
+      if (searchQuery && searchQuery.trim().length > 1) {
+        const cleanQ = escapeRegExp(searchQuery.trim());
+        const searchRegex = new RegExp(`(${cleanQ})(?![^<]*>)`, "gi");
+        html = html.replace(searchRegex, '<span class="token-search">$1</span>');
+      }
+
+      return html;
+    }
+
+    function getFilteredPassages() {
+      return MDNA_PASSAGES.filter((p) => {
+        const matchesSection = state.selectedSection === "all" || p.section === state.selectedSection;
+        const matchesSentiment = state.selectedSentiment === "all" || p.sentiment === state.selectedSentiment;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          p.text.toLowerCase().includes(q) ||
+          p.sectionName.toLowerCase().includes(q) ||
+          p.primaryEmotion.toLowerCase().includes(q) ||
+          p.secondaryEmotion.toLowerCase().includes(q) ||
+          p.nlpNote.toLowerCase().includes(q);
+        return matchesSection && matchesSentiment && matchesSearch;
+      });
+    }
+
+    // =========================================================================
+    // 4. UPDATE KPI CARDS & STATUS BANNER
+    // =========================================================================
+    function updateKPIs() {
+      const meta = SECTION_METADATA[state.selectedSection];
+
+      // Banner labels
+      document.getElementById("currentScopeLabel").textContent = meta.label;
+      const subParts = [];
+      if (state.selectedSentiment !== "all") {
+        subParts.push(`Tone: ${state.selectedSentiment.toUpperCase()}`);
+      }
+      if (state.searchQuery.trim()) {
+        subParts.push(`Query: "${state.searchQuery.trim()}"`);
+      }
+      document.getElementById("currentSubFilterLabel").textContent =
+        subParts.length ? `  •  [${subParts.join(" | ")}]` : "";
+
+      // KPI 1: Polarity
+      const polEl = document.getElementById("kpiPolarityScore");
+      polEl.textContent = (meta.polarity >= 0 ? "+" : "") + meta.polarity.toFixed(2);
+      polEl.className = `text-3xl font-extrabold font-mono ${
+        meta.polarity >= 0.35 ? "text-emerald-600" : meta.polarity >= 0.15 ? "text-indigo-600" : "text-amber-600"
+      }`;
+      document.getElementById("kpiPolarityBadge").textContent = meta.yoyDelta;
+      const barWidth = Math.min(100, Math.max(8, Math.round(((meta.polarity + 1) / 2) * 100)));
+      const polBar = document.getElementById("kpiPolarityBar");
+      polBar.style.width = `${barWidth}%`;
+      polBar.className = `h-full rounded-full transition-all duration-300 ${
+        meta.polarity >= 0.35 ? "bg-emerald-500" : meta.polarity >= 0.15 ? "bg-indigo-500" : "bg-amber-500"
+      }`;
+      document.getElementById("kpiPolarityDesc").textContent = meta.polarityDesc;
+
+      // KPI 2: Split
+      document.getElementById("kpiPosPct").textContent = `${meta.split.positive}%`;
+      document.getElementById("kpiNeuPct").textContent = `${meta.split.neutral}%`;
+      document.getElementById("kpiNegPct").textContent = `${meta.split.cautious}%`;
+      document.getElementById("kpiSplitPosBar").style.width = `${meta.split.positive}%`;
+      document.getElementById("kpiSplitNeuBar").style.width = `${meta.split.neutral}%`;
+      document.getElementById("kpiSplitNegBar").style.width = `${meta.split.cautious}%`;
+
+      // KPI 3: Dominant Emotion
+      document.getElementById("kpiDominantEmotion").textContent = meta.dominantEmotion;
+      document.getElementById("kpiEmotionScoreBadge").textContent = `${meta.dominantScore} / 100`;
+      document.getElementById("kpiSecondaryEmotion").textContent = meta.secondaryEmotion;
+      document.getElementById("kpiEmotionDesc").textContent = meta.emotionDesc;
+
+      // KPI 4: Complexity
+      document.getElementById("kpiFlsPct").textContent = meta.flsDensity;
+      document.getElementById("kpiFogIndex").textContent = meta.fogIndex;
+      document.getElementById("kpiComplexityDesc").textContent = meta.complexityDesc;
+    }
+
+    // =========================================================================
+    // 5. RENDER EMOTION CARDS & EVIDENCE INSPECTOR
+    // =========================================================================
+    function renderEmotionCards() {
+      const meta = SECTION_METADATA[state.selectedSection];
+      const grid = document.getElementById("emotionCardsGrid");
+      grid.innerHTML = "";
+
+      EMOTION_DIMENSIONS.forEach((dim) => {
+        const currentScore = meta.emotions[dim.key];
+        const isSelected = state.selectedEmotionKey === dim.key;
+
+        const colorMap = {
+          emerald: { bar: "bg-emerald-500", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", ring: "ring-2 ring-emerald-500 border-emerald-400" },
+          indigo: { bar: "bg-indigo-500", badge: "bg-indigo-50 text-indigo-700 border-indigo-200", ring: "ring-2 ring-indigo-500 border-indigo-400" },
+          amber: { bar: "bg-amber-500", badge: "bg-amber-50 text-amber-700 border-amber-200", ring: "ring-2 ring-amber-500 border-amber-400" },
+          violet: { bar: "bg-violet-500", badge: "bg-violet-50 text-violet-700 border-violet-200", ring: "ring-2 ring-violet-500 border-violet-400" },
+          sky: { bar: "bg-sky-500", badge: "bg-sky-50 text-sky-700 border-sky-200", ring: "ring-2 ring-sky-500 border-sky-400" },
+          rose: { bar: "bg-rose-500", badge: "bg-rose-50 text-rose-700 border-rose-200", ring: "ring-2 ring-rose-500 border-rose-400" }
+        };
+        const style = colorMap[dim.color];
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `text-left rounded-xl border p-3.5 transition cursor-pointer bg-white hover:bg-slate-50 ${
+          isSelected ? style.ring : "border-slate-200"
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800">${dim.name}</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono border ${style.badge}">
+              ${currentScore}/100
+            </span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2.5">
+            <div class="h-full ${style.bar} rounded-full transition-all duration-300" style="width: ${currentScore}%;"></div>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
+            <span>Full 10-K Baseline: ${dim.score}/100</span>
+            <span class="font-semibold text-indigo-600">${isSelected ? "Active" : "Inspect"}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          state.selectedEmotionKey = dim.key;
+          renderEmotionCards();
+          updateEmotionEvidenceBox();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function updateEmotionEvidenceBox() {
+      const meta = SECTION_METADATA[state.selectedSection];
+      const dim = EMOTION_DIMENSIONS.find((d) => d.key === state.selectedEmotionKey) || EMOTION_DIMENSIONS[0];
+      const score = meta.emotions[dim.key];
+
+      document.getElementById("evidenceEmotionTitle").textContent = `${dim.name} (${score}/100)`;
+      document.getElementById("evidenceSummaryText").textContent = dim.summary;
+
+      const triggersContainer = document.getElementById("evidenceTriggersList");
+      triggersContainer.innerHTML = "";
+      dim.triggers.forEach((trig) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "px-2.5 py-0.5 rounded-md bg-white/10 hover:bg-indigo-500/40 text-indigo-200 hover:text-white text-[11px] font-mono border border-white/15 transition cursor-pointer";
+        btn.textContent = `"${trig}"`;
+        btn.title = `Click to search Item 7 passages for "${trig}"`;
+        btn.addEventListener("click", () => {
+          setSearchQuery(trig);
+          document.getElementById("passageFeedContainer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        triggersContainer.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 6. RENDER PASSAGE EXPLORER
+    // =========================================================================
+    function renderPassageExplorer() {
+      const container = document.getElementById("passageFeedContainer");
+      const filtered = getFilteredPassages();
+
+      document.getElementById("passageCountBadge").textContent =
+        `Showing ${filtered.length} of ${MDNA_PASSAGES.length} Item 7 analytical passages`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+            <p class="text-sm font-bold text-slate-700">No MD&amp;A passages match your current filter combination.</p>
+            <p class="text-xs text-slate-500 mt-1">Try clearing your keyword search or switching the subsection/tone filter back to "All".</p>
+            <button id="emptyResetBtn" type="button" class="mt-3 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 cursor-pointer">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+        return;
+      }
+
+      container.innerHTML = "";
+      filtered.forEach((p) => {
+        const isExpanded = state.expandedPassageIds.has(p.id);
+        const sentimentStyles = {
+          positive: {
+            border: "border-l-4 border-l-emerald-500",
+            badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+            label: "Positive / Confident"
+          },
+          neutral: {
+            border: "border-l-4 border-l-indigo-500",
+            badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
+            label: "Neutral / Analytical"
+          },
+          cautious: {
+            border: "border-l-4 border-l-amber-500",
+            badge: "bg-amber-50 text-amber-800 border-amber-200",
+            label: "Cautious / Risk-Alert"
+          }
+        }[p.sentiment];
+
+        const card = document.createElement("article");
+        card.className = `rounded-xl border border-slate-200 ${sentimentStyles.border} bg-white p-4 shadow-2xs card-hover`;
+
+        const highlightedText = annotatePassageText(p, state.searchQuery);
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">
+                ${p.sectionName}
+              </span>
+              <span class="text-[11px] font-mono text-slate-400">${p.reference}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${sentimentStyles.badge}">
+                ${sentimentStyles.label} (${p.polarity})
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed mt-2.5">
+            “${highlightedText}”
+          </p>
+
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-semibold">
+                Primary: ${p.primaryEmotion}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">
+                Secondary: ${p.secondaryEmotion}
+              </span>
+            </div>
+            <button
+              type="button"
+              data-toggle-id="${p.id}"
+              class="inspect-btn text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer"
+            >
+              <span>${isExpanded ? "Hide Token Breakdown" : "Inspect Token Breakdown"}</span>
+              <span>${isExpanded ? "▲" : "▼"}</span>
+            </button>
+          </div>
+
+          ${
+            isExpanded
+              ? `
+            <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200/90 p-3 text-xs space-y-2">
+              <div class="text-slate-700">
+                <strong class="text-slate-900">NLP &amp; Disclosure Synthesis:</strong> ${p.nlpNote}
+              </div>
+              <div class="flex flex-wrap gap-3 text-[11px]">
+                <div>
+                  <span class="font-bold text-emerald-700">Positive Tokens:</span>
+                  <span class="font-mono text-slate-600">${p.posTokens.length ? p.posTokens.join(", ") : "None"}</span>
+                </div>
+                <div>
+                  <span class="font-bold text-amber-700">Caution Tokens:</span>
+                  <span class="font-mono text-slate-600">${p.cautionTokens.length ? p.cautionTokens.join(", ") : "None"}</span>
+                </div>
+                <div>
+                  <span class="font-bold text-rose-700">Risk/Negative Tokens:</span>
+                  <span class="font-mono text-slate-600">${p.negTokens.length ? p.negTokens.join(", ") : "None"}</span>
+                </div>
+              </div>
+            </div>
+          `
+              : ""
+          }
+        `;
+
+        container.appendChild(card);
+      });
+
+      // Attach toggle listeners
+      container.querySelectorAll(".inspect-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-toggle-id");
+          if (state.expandedPassageIds.has(id)) {
+            state.expandedPassageIds.delete(id);
+          } else {
+            state.expandedPassageIds.add(id);
+          }
+          renderPassageExplorer();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE & UPDATE CHART.JS VISUALIZATIONS
+    // =========================================================================
+    function initCharts() {
+      const sectionKeys = ["overview", "segments", "margin", "opex", "liquidity"];
+      const sectionLabels = sectionKeys.map((k) => SECTION_METADATA[k].shortLabel);
+
+      // 1) Stacked Bar Chart: Sentiment Polarity Across Subsections
+      const barCtx = document.getElementById("subsectionBarChart").getContext("2d");
+      subsectionBarChart = new Chart(barCtx, {
+        type: "bar",
+        data: {
+          labels: sectionLabels,
+          datasets: [
+            {
+              label: "Positive / Confident (%)",
+              data: sectionKeys.map((k) => SECTION_METADATA[k].split.positive),
+              backgroundColor: "#10B981",
+              borderRadius: 4
+            },
+            {
+              label: "Neutral / Analytical (%)",
+              data: sectionKeys.map((k) => SECTION_METADATA[k].split.neutral),
+              backgroundColor: "#6366F1",
+              borderRadius: 4
+            },
+            {
+              label: "Cautious / Risk-Alert (%)",
+              data: sectionKeys.map((k) => SECTION_METADATA[k].split.cautious),
+              backgroundColor: "#F59E0B",
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (event, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedKey = sectionKeys[idx];
+              setSectionFilter(state.selectedSection === clickedKey ? "all" : clickedKey);
+            }
+          },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: { usePointStyle: true, boxWidth: 8, font: { family: "Inter", size: 11, weight: "600" } }
+            },
+            tooltip: {
+              mode: "index",
+              intersect: false
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { family: "Inter", size: 11, weight: "600" } }
+            },
+            y: {
+              stacked: true,
+              max: 100,
+              ticks: {
+                callback: (v) => `${v}%`,
+                font: { family: "JetBrains Mono", size: 10 }
+              },
+              grid: { color: "#F1F5F9" }
+            }
+          }
+        }
+      });
+
+      // 2) Donut Chart: Active Scope Tone Mix
+      const donutCtx = document.getElementById("sentimentDonutChart").getContext("2d");
+      const initSplit = SECTION_METADATA.all.split;
+      sentimentDonutChart = new Chart(donutCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["Positive / Confident", "Neutral / Analytical", "Cautious / Risk-Alert"],
+          datasets: [
+            {
+              data: [initSplit.positive, initSplit.neutral, initSplit.cautious],
+              backgroundColor: ["#10B981", "#6366F1", "#F59E0B"],
+              borderWidth: 2,
+              borderColor: "#FFFFFF",
+              hoverOffset: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          onClick: (event, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const map = ["positive", "neutral", "cautious"];
+              const target = map[idx];
+              setSentimentFilter(state.selectedSentiment === target ? "all" : target);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
+              }
+            }
+          }
+        }
+      });
+
+      // 3) Radar Chart: 6-Dimensional Emotional Analysis
+      const radarCtx = document.getElementById("emotionRadarChart").getContext("2d");
+      const baseEmotions = SECTION_METADATA.all.emotions;
+      emotionRadarChart = new Chart(radarCtx, {
+        type: "radar",
+        data: {
+          labels: [
+            "Confidence",
+            "Optimism",
+            "Caution",
+            "Strategic Urgency",
+            "Prudence",
+            "Apprehension"
+          ],
+          datasets: [
+            {
+              label: "Active Scope",
+              data: [
+                baseEmotions.confidence,
+                baseEmotions.optimism,
+                baseEmotions.caution,
+                baseEmotions.urgency,
+                baseEmotions.prudence,
+                baseEmotions.apprehension
+              ],
+              backgroundColor: "rgba(79, 70, 229, 0.22)",
+              borderColor: "#4F46E5",
+              borderWidth: 2.5,
+              pointBackgroundColor: "#4F46E5",
+              pointRadius: 4
+            },
+            {
+              label: "Full Item 7 Baseline",
+              data: [
+                baseEmotions.confidence,
+                baseEmotions.optimism,
+                baseEmotions.caution,
+                baseEmotions.urgency,
+                baseEmotions.prudence,
+                baseEmotions.apprehension
+              ],
+              backgroundColor: "rgba(148, 163, 184, 0.08)",
+              borderColor: "#94A3B8",
+              borderDash: [4, 4],
+              borderWidth: 1.5,
+              pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, display: false },
+              pointLabels: { font: { family: "Inter", size: 11, weight: "600" }, color: "#334155" },
+              grid: { color: "#E2E8F0" },
+              angleLines: { color: "#E2E8F0" }
+            }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { boxWidth: 10, font: { family: "Inter", size: 11 } }
+            }
+          }
+        }
+      });
+
+      // 4) Horizontal Bar Chart: Lexical Drivers
+      const lexCtx = document.getElementById("lexicalBarChart").getContext("2d");
+      lexicalBarChart = new Chart(lexCtx, {
+        type: "bar",
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: "Item 7 Frequency",
+              data: [],
+              backgroundColor: [],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (event, elements) => {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const term = lexicalBarChart.data.labels[idx];
+              setSearchQuery(term);
+              document.getElementById("clearLexFilterBtn").classList.remove("hidden");
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const term = ctx.label;
+                  const found = LEXICAL_DRIVERS.find((d) => d.term === term);
+                  return found ? `Context: ${found.context}` : "";
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: "#F1F5F9" },
+              ticks: { font: { family: "JetBrains Mono", size: 10 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { family: "JetBrains Mono", size: 11, weight: "600" }, color: "#1E293B" }
+            }
+          }
+        }
+      });
+
+      updateLexicalChart();
+    }
+
+    function updateChartsForSection() {
+      const meta = SECTION_METADATA[state.selectedSection];
+
+      // Update Donut
+      if (sentimentDonutChart) {
+        sentimentDonutChart.data.datasets[0].data = [
+          meta.split.positive,
+          meta.split.neutral,
+          meta.split.cautious
+        ];
+        sentimentDonutChart.update();
+      }
+
+      // Update Radar
+      if (emotionRadarChart) {
+        const e = meta.emotions;
+        emotionRadarChart.data.datasets[0].label = meta.shortLabel;
+        emotionRadarChart.data.datasets[0].data = [
+          e.confidence,
+          e.optimism,
+          e.caution,
+          e.urgency,
+          e.prudence,
+          e.apprehension
+        ];
+        emotionRadarChart.update();
+      }
+    }
+
+    function updateLexicalChart() {
+      if (!lexicalBarChart) return;
+      let items = LEXICAL_DRIVERS;
+      if (state.lexicalMode === "positive") {
+        items = LEXICAL_DRIVERS.filter((d) => d.type === "positive");
+      } else if (state.lexicalMode === "cautious") {
+        items = LEXICAL_DRIVERS.filter((d) => d.type === "cautious");
+      } else {
+        // Interleave top 4 positive + top 4 cautious for balanced view
+        const pos = LEXICAL_DRIVERS.filter((d) => d.type === "positive").slice(0, 4);
+        const cau = LEXICAL_DRIVERS.filter((d) => d.type === "cautious").slice(0, 4);
+        items = [...pos, ...cau];
+      }
+
+      lexicalBarChart.data.labels = items.map((d) => d.term);
+      lexicalBarChart.data.datasets[0].data = items.map((d) => d.count);
+      lexicalBarChart.data.datasets[0].backgroundColor = items.map((d) =>
+        d.type === "positive" ? "#10B981" : "#F59E0B"
+      );
+      lexicalBarChart.update();
+    }
+
+    // =========================================================================
+    // 8. STATE SETTERS & UI SYNCHRONIZATION
+    // =========================================================================
+    function setSectionFilter(sectionKey) {
+      state.selectedSection = sectionKey;
+      document.getElementById("sectionSelect").value = sectionKey;
+      refreshDashboard();
+    }
+
+    function setSentimentFilter(sentimentKey) {
+      state.selectedSentiment = sentimentKey;
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        const val = btn.getAttribute("data-sentiment");
+        if (val === sentimentKey) {
+          btn.className =
+            "pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-white shadow-xs transition cursor-pointer";
+        } else {
+          btn.className =
+            "pill-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition cursor-pointer";
+        }
+      });
+      refreshDashboard();
+    }
+
+    function setSearchQuery(query) {
+      state.searchQuery = query;
+      const input = document.getElementById("searchInput");
+      input.value = query;
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (query.trim().length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+        document.getElementById("clearLexFilterBtn").classList.add("hidden");
+      }
+      refreshDashboard();
+    }
+
+    function resetAllFilters() {
+      state.selectedSection = "all";
+      state.selectedSentiment = "all";
+      state.searchQuery = "";
+      document.getElementById("sectionSelect").value = "all";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("clearLexFilterBtn").classList.add("hidden");
+      setSentimentFilter("all");
+    }
+
+    function refreshDashboard() {
+      updateKPIs();
+      updateChartsForSection();
+      renderEmotionCards();
+      updateEmotionEvidenceBox();
+      renderPassageExplorer();
+    }
+
+    // =========================================================================
+    // 9. LIVE ITEM 7 TEXT SANDBOX ENGINE (CLIENT-SIDE NLP SCORER)
+    // =========================================================================
+    const SANDBOX_PRESETS = {
+      growth:
+        "iPhone net sales increased 21.0% to $254.1 billion and Greater China expanded 28.0% year-over-year, driven by strong customer demand for our flagship Pro lineup, favorable upgrade momentum, and record active installed base growth.",
+      margin:
+        "While gross margin expanded 190 basis points to 48.8% aided by favorable product mix and IEEPA tariff refunds, management expects gross margin volatility to intensify as rising costs for memory and storage components create downward pressure amid supply constraints.",
+      rnd:
+        "Research and development expense increased 32.5% to $45.8 billion as we accelerated disciplined investments in custom Apple silicon, foundational AI models, and cloud compute infrastructure to strengthen long-term ecosystem differentiation."
+    };
+
+    const LM_POSITIVE_WORDS = [
+      "increased", "increase", "growth", "grew", "expanded", "favorable", "strong",
+      "record", "momentum", "acceleration", "accelerated", "surged", "higher",
+      "disciplined", "sufficient", "aided", "strengthen", "differentiation", "solid"
+    ];
+    const LM_CAUTION_WORDS = [
+      "volatility", "intensify", "rising", "costs", "constraints", "fluctuations",
+      "uncertainty", "monitoring", "subject", "partially", "inflation", "pressures"
+    ];
+    const LM_NEGATIVE_WORDS = [
+      "downward", "pressure", "adversely", "litigation", "restrictions", "headwinds",
+      "decline", "decreased", "loss", "risk", "impairment"
+    ];
+
+    function analyzeCustomText(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      const words = text.match(/\b[a-zA-Z0-9'-]+\b/g) || [];
+      let posCount = 0;
+      let cauCount = 0;
+      let negCount = 0;
+
+      words.forEach((w) => {
+        const lw = w.toLowerCase();
+        if (LM_POSITIVE_WORDS.includes(lw)) posCount++;
+        else if (LM_NEGATIVE_WORDS.includes(lw)) negCount++;
+        else if (LM_CAUTION_WORDS.includes(lw)) cauCount++;
+      });
+
+      const totalSignals = posCount + cauCount + negCount;
+      let polarity = 0;
+      if (totalSignals > 0) {
+        polarity = (posCount - (negCount * 1.1 + cauCount * 0.65)) / Math.max(totalSignals, 3);
+        polarity = Math.max(-1, Math.min(1, polarity));
+      }
+
+      // Determine primary & secondary emotion
+      let primaryEmotion = "Prudence / Analytical Discipline";
+      let secondaryEmotion = "Measured Balance";
+      if (text.toLowerCase().includes("ai") || text.toLowerCase().includes("research") || text.toLowerCase().includes("compute")) {
+        primaryEmotion = "Strategic Urgency / Ambition";
+        secondaryEmotion = posCount >= cauCount ? "Confidence / Conviction" : "Caution / Vigilance";
+      } else if (negCount + cauCount > posCount) {
+        primaryEmotion = "Caution / Vigilance";
+        secondaryEmotion = "Apprehension / Margin & Regulatory Risk";
+      } else if (posCount >= 3) {
+        primaryEmotion = "Confidence / Conviction";
+        secondaryEmotion = "Optimism / Growth Momentum";
+      }
+
+      // Highlight tokens
+      let annotated = text;
+      LM_POSITIVE_WORDS.forEach((w) => {
+        annotated = annotated.replace(new RegExp(`\\b(${escapeRegExp(w)})\\b`, "gi"), '<span class="token-pos">$1</span>');
+      });
+      LM_CAUTION_WORDS.forEach((w) => {
+        annotated = annotated.replace(new RegExp(`\\b(${escapeRegExp(w)})\\b`, "gi"), '<span class="token-caution">$1</span>');
+      });
+      LM_NEGATIVE_WORDS.forEach((w) => {
+        annotated = annotated.replace(new RegExp(`\\b(${escapeRegExp(w)})\\b`, "gi"), '<span class="token-neg">$1</span>');
+      });
+
+      const polEl = document.getElementById("sbPolarity");
+      polEl.textContent = (polarity >= 0 ? "+" : "") + polarity.toFixed(2);
+      polEl.className = `text-xl font-extrabold font-mono mt-0.5 ${
+        polarity >= 0.25 ? "text-emerald-600" : polarity <= -0.15 ? "text-rose-600" : "text-amber-600"
+      }`;
+      document.getElementById("sbLabel").textContent =
+        polarity >= 0.25 ? "Constructive / Bullish" : polarity <= -0.15 ? "Risk-Alert / Cautious" : "Balanced / Mixed";
+      document.getElementById("sbPrimaryEmotion").textContent = primaryEmotion;
+      document.getElementById("sbSecondaryEmotion").textContent = `Secondary: ${secondaryEmotion}`;
+      document.getElementById("sbPosCount").textContent = `Pos: ${posCount}`;
+      document.getElementById("sbCauCount").textContent = `Cau: ${cauCount}`;
+      document.getElementById("sbNegCount").textContent = `Risk: ${negCount}`;
+      document.getElementById("sbWordCount").textContent = `Total Words: ${words.length}`;
+      document.getElementById("sbHighlightedOutput").innerHTML = annotated;
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      initCharts();
+      refreshDashboard();
+
+      // Dropdown
+      document.getElementById("sectionSelect").addEventListener("change", (e) => {
+        setSectionFilter(e.target.value);
+      });
+
+      // Sentiment Pills
+      document.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setSentimentFilter(btn.getAttribute("data-sentiment"));
+        });
+      });
+
+      // Donut Quick Buttons
+      document.querySelectorAll("[data-donut-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-donut-filter");
+          setSentimentFilter(state.selectedSentiment === target ? "all" : target);
+        });
+      });
+
+      // Search Input & Clear
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        setSearchQuery(e.target.value);
+      });
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        setSearchQuery("");
+      });
+      document.getElementById("clearLexFilterBtn").addEventListener("click", () => {
+        setSearchQuery("");
+      });
+
+      // Quick Topic Chips
+      document.querySelectorAll(".chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const kw = chip.getAttribute("data-chip");
+          setSearchQuery(state.searchQuery.toLowerCase() === kw.toLowerCase() ? "" : kw);
+        });
+      });
+
+      // Filter passages by selected emotion button
+      document.getElementById("filterByEmotionTriggersBtn").addEventListener("click", () => {
+        const dim = EMOTION_DIMENSIONS.find((d) => d.key === state.selectedEmotionKey);
+        if (dim) {
+          setSearchQuery(dim.name.split("/")[0].trim());
+          document.getElementById("passageFeedContainer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      // Lexical Mode Toggles
+      const lexBtns = [
+        { id: "lexAllBtn", mode: "all" },
+        { id: "lexPosBtn", mode: "positive" },
+        { id: "lexNegBtn", mode: "cautious" }
+      ];
+      lexBtns.forEach(({ id, mode }) => {
+        document.getElementById(id).addEventListener("click", () => {
+          state.lexicalMode = mode;
+          lexBtns.forEach((b) => {
+            const el = document.getElementById(b.id);
+            el.className =
+              b.mode === mode
+                ? "flex-1 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer"
+                : "flex-1 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+          });
+          updateLexicalChart();
+        });
+      });
+
+      // Reset All
+      document.getElementById("resetAllBtn").addEventListener("click", resetAllFilters);
+
+      // Sandbox Modal Controls
+      const modal = document.getElementById("sandboxModal");
+      const textarea = document.getElementById("sandboxTextarea");
+      document.getElementById("openSandboxBtn").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        if (!textarea.value.trim()) {
+          textarea.value = SANDBOX_PRESETS.margin;
+        }
+        analyzeCustomText(textarea.value);
+      });
+      document.getElementById("closeSandboxBtn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      });
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-preset");
+          textarea.value = SANDBOX_PRESETS[key];
+          analyzeCustomText(textarea.value);
+        });
+      });
+      document.getElementById("runSandboxBtn").addEventListener("click", () => {
+        analyzeCustomText(textarea.value);
+      });
+    });
+  </script>
+</body>
+</html>
